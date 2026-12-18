@@ -29,7 +29,8 @@ Veyra 2.2.5+ cleans up untracked files inside its \app folder during updates and
 
 -
 
-Download `AdaptiveInverseVignette-v9.fx` and `ReshadePreset.ini` from my GitHub
+[Download AdaptiveInverseVignette-v9.fx and ReShadePreset.ini from the my github](https://github.com/CynicalCreator/GTA6-Veyra-ReShade-Adaptive-Inverse-Vignette-and-HDR-Fix/releases/tag/v9)
+
 
 -
 
