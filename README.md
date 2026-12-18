@@ -1,5 +1,9 @@
 ***coded and written by google AI mode (with some edits for clarity by me)***
 
+
+---Veyra 2.2.6 compatibility note at the bottom---
+
+
 Adaptive Asymmetric Inverse Vignette (AdaptiveInverseVignette-v9.fx)
 
 -
@@ -183,7 +187,29 @@ Tunes sensitivity, transition speeds, and on-screen diagnostic meters.
 • Driving Sensitivity Range (1.00): Ramp width from 0% to 100% driving detection once above Driving Trigger Ratio.
 • Driving Fade Speed (0.1): Temporal smoothing speed for driving transitions (lower = smoother, slower fade; higher = faster snap).
 • Driving Override (-1 = Auto, 0..1 = Force) (-1.00): Set to 0.0 to preview pure On-Foot settings or 1.0 while parked to dial in Driving settings; return to -1.0 for automatic detection.
+
+
 • Show Mask & Detection Bars (Off): Displays a green radial mask preview tint and three real-time status meters in the top-left corner:
 	• Top Bar (Green): Driving Detection (0% – 100%)
 	• Middle Bar (Blue): Evening/Night Mode (0% = Day, 100% = Evening/Night)
 	• Bottom Bar (Amber): Cinematic Letterbox Active (0% – 100%)
+
+
+
+⚠️ Veyra v2.2.6+ Compatibility Note (Freeze / Reconnect Fix)
+
+Veyra v2.2.6 enables Performance Optimized by default, which can cause Veyra to freeze and repeatedly reset its connection (DXGI_ERROR_DEVICE_HUNG) when ReShade is installed and VFG Quality is set to High.
+How to Fix It (Pick One):
+
+• Option A — Lower Latency (Recommended): Keep Performance Optimized ON, and change VFG Quality from High to High + Medium (e.g., at 1080p VFG render resolution). This eliminates the freeze and cuts ~4 ms of latency compared to the non-optimized path.
+
+• Option B — Pure High VFG Quality: Toggle Performance Optimized OFF in Veyra's settings to use the standard CUDA VFG backend, which works with pure High VFG quality without hanging.
+Why This Happens (Technical Details):
+
+• Turning Performance Optimized on switches Veyra's frame generation from the isolated CUDA VFG backend to the DirectML + HLSL cached engine, which executes directly inside Veyra's D3D12 graphics/compute queue.
+
+• On some setups (including RTX 50-series GPUs), pairing ReShade's D3D12 swapchain wrapper with the heavy pure High DirectML VFG kernel stalls the D3D12 command queue long enough to trip Windows' GPU driver TDR timeout (DXGI_ERROR_DEVICE_HUNG), forcing Veyra to reset its device and reconnect.
+
+• Using High + Medium (mixed VFG) lightens per-frame DirectML queue submissions enough to stay clear of the TDR timeout while keeping the DirectML latency benefits, whereas disabling Performance Optimized falls back to the CUDA VFG path where ReShade's D3D12 hook doesn't interfere.
+
+• Bonus Tip: Keep only the shader packages you actually use (AdaptiveInverseVignette-v9.fx, ReShade_HDR_shaders, and qUINT, plus ReShade.fxh / ReShadeUI.fxh) inside your reshade-shaders\Shaders folder so ReShade compiles in under a second whenever Veyra reconnects.
