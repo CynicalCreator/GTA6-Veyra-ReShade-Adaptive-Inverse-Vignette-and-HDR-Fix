@@ -21,7 +21,7 @@ Veyra + ReShade Permanent Symlink Setup Guide
 
 -
 
-Download and install veyra from https://github.com/Likely7/Veyra-NRVideo/releases/tag/v2.2.5 - scroll down to assets at the bottom of the page, choose the correct AMD/NVIDIA-win64-portable.zip, use google ai to help you set it up if needed). Close Veyra before installing ReShade.
+Download and install Veyra from https://github.com/Likely7/Veyra-NRVideo/releases/tag/v2.2.5 - scroll down to assets at the bottom of the page, choose the correct AMD/NVIDIA-win64-portable.zip, use google ai to help you set it up if needed. Close Veyra before installing ReShade.
 
 -
 
